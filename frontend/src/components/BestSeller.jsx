@@ -9,10 +9,10 @@ const BestSeller = () => {
     const [bestSeller,setbestSeller]= useState([])
 
     useEffect(() => {
-       
+        
         const bestProduct = products.filter((item) => item.bestseller);
-        setbestSeller(bestProduct.slice(0, 5));
-       
+        setbestSeller(bestProduct.slice(0,5));
+
     }, []);
 
 
