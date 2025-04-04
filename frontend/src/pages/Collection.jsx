@@ -24,7 +24,8 @@ const Collection = () => {
 
   const toggleSubCategory= (e)=> {
     if(subCategory.includes(e.target.value)) {
-      setCategory(prev=> prev.filter(item => item!== e.target.value))
+      setSubCategory(prev => prev.filter(item => item !== e.target.value))
+
     }
     else {
       setSubCategory(prev=>[...prev,e.target.value])
