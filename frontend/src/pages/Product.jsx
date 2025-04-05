@@ -6,7 +6,7 @@ import { assets } from '../assets/assets';
 const Product = () => {
    
   const {productId}= useParams();
-  console.log('Received productId:', productId);
+ 
   const {products,currency}=useContext(ShopContext)
   const [productData,setProductData]= useState(false)
   const [image,setImage]= useState('');
