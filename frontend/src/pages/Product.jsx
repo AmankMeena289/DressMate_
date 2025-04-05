@@ -6,6 +6,7 @@ import { assets } from '../assets/assets';
 const Product = () => {
    
   const {productId}= useParams();
+  console.log('Received productId:', productId);
   const {products,currency}=useContext(ShopContext)
   const [productData,setProductData]= useState(false)
   const [image,setImage]= useState('');
@@ -15,6 +16,7 @@ const Product = () => {
     products.map((item)=>{
        if(item._id===productId) {
         setProductData(item);
+        
         setImage(item.image[0])
         return null;
        }

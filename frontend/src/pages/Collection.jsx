@@ -141,7 +141,7 @@ const Collection = () => {
               <ProductItem key={index} name={item.name} id={item._id} price={item.price} image={item.image}  />
             ))
            }
-        </div>
+        </div> 
 
        </div>
 
