@@ -13,7 +13,7 @@ const BestSeller = () => {
         const bestProduct = products.filter((item) => item.bestseller);
         setbestSeller(bestProduct.slice(0,5));
 
-    }, []);
+    }, [products]);
 
 
   return (
