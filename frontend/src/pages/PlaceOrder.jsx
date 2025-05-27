@@ -1,13 +1,15 @@
-import React, { useContext, useState } from 'react'
-import Title  from '../components/Title'
-import CartTotal from '../components/CartTotal'
-import { assets } from '../assets/assets'
-import { ShopContext } from '../context/ShopContext'
-import Cart from './Cart'
+ import React, { useContext, useState } from 'react'
+    import Title from '../components/Title'
+    import CartTotal from '../components/CartTotal'
+    import { assets } from '../assets/assets'
+    import { ShopContext } from '../context/ShopContext'
+    import axios from 'axios'
+    import { toast } from 'react-toastify'
+
 const PlaceOrder = () => {
 
   const [method,setMethod]=useState('cod');
-  const {navigate,backendUrl,tokens,setCartItems,getCartAmount,delivery_fee,products}=useContext(ShopContext);
+  const {navigate,backendUrl,token,setCartItems,getCartAmount,delivery_fee,products, cartItems}=useContext(ShopContext);
   const [formData,setFormData]= useState({
     firstName: '',
     lastName: '',
@@ -15,7 +17,7 @@ const PlaceOrder = () => {
     street: '',
     city: '',
     state: '',
-    pincode: '',
+    zipcode: '',
     country: '',
     phone: ''
   })
@@ -45,11 +47,29 @@ const PlaceOrder = () => {
             }
           }
         }
-      }
-      console.log(orderItems);
-
-     } catch (error) {
-      
+      }       let orderData = {
+                address: formData,
+                items: orderItems,
+                amount: getCartAmount() + delivery_fee
+            }
+        switch(method){
+           // API Calls for COD
+                case 'cod':
+                    const response = await axios.post(backendUrl + '/api/order/place',orderData,{headers:{token}})
+                  
+                    if (response.data.success) {
+                        setCartItems({})
+                        navigate('/orders')
+                    } 
+                    else {
+                        toast.error(response.data.message)
+                    }
+                    break;
+        }    
+       } catch (error) {
+          console.error(error);
+          toast.error(error.message)
+     
      }
   }
 
@@ -71,7 +91,7 @@ const PlaceOrder = () => {
             <input required  onChange={onChangeHandler} name='state' value={formData.state} className='border border-gray-300 rounded py-1.5 px-3.5 w-full' type="text" placeholder='State'/>
            </div>
            <div className='flex gap-3'>
-            <input required  onChange={onChangeHandler} name='pincode' value={formData.pincode} className='border border-gray-300 rounded py-1.5 px-3.5 w-full' type="number" placeholder='Pincode'/>
+            <input required  onChange={onChangeHandler} name='zipcode' value={formData.zipcode} className='border border-gray-300 rounded py-1.5 px-3.5 w-full' type="number" placeholder='Zipcode'/>
             <input required   onChange={onChangeHandler} name='country' value={formData.country} className='border border-gray-300 rounded py-1.5 px-3.5 w-full' type="text" placeholder='Country'/>
            </div>
            <input required  onChange={onChangeHandler} name='phone' value={formData.phone} className='border border-gray-300 rounded py-1.5 px-3.5 w-full' type="number" placeholder='Phone'/>
